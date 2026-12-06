@@ -32,7 +32,7 @@
   }
 
   html[data-theme="day"] {
-    /* Warm Low-Blue-Light Pastel Meadow (Zero harsh blue) */
+    /* Warm Low-Blue-Light Pastel Meadow */
     --bg-sky: #FCF6EC;
     --bg-hill-back: #F4EAD9;
     --bg-hill-front: #EBF2E4;
@@ -89,22 +89,72 @@
     height: 44vh;
   }
 
+  /* Giant Pip Tucked into Bottom-Left Corner */
+  .giant-pip-corner {
+    position: fixed;
+    left: -34px;
+    bottom: -28px;
+    width: 290px;
+    height: 325px;
+    z-index: 4;
+    cursor: pointer;
+    touch-action: manipulation;
+    transform-origin: bottom left;
+    transition: transform 0.2s ease;
+  }
+
+  .giant-pip-corner:active {
+    transform: scale(0.96);
+  }
+
+  @keyframes pipCornerIdle {
+    0%, 100% { transform: translateY(0px) rotate(4deg); }
+    50% { transform: translateY(-8px) rotate(6deg); }
+  }
+
+  @keyframes pipCornerBounce {
+    0%, 100% { transform: translateY(0px) rotate(4deg) scale(1); }
+    35% { transform: translateY(-22px) rotate(8deg) scale(1.04); }
+    70% { transform: translateY(-8px) rotate(2deg) scale(0.99); }
+  }
+
+  @keyframes pipTalkMouth {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.28); }
+  }
+
+  .giant-pip-corner svg {
+    width: 100%;
+    height: 100%;
+    animation: pipCornerIdle 3.6s ease-in-out infinite;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.32));
+  }
+
+  .giant-pip-corner.pip-bouncing svg {
+    animation: pipCornerBounce 0.52s ease infinite !important;
+  }
+
+  .giant-pip-corner.pip-talking #pip-mouth {
+    transform-origin: center;
+    animation: pipTalkMouth 0.16s ease infinite;
+  }
+
   /* Main Freeform Stage */
   .freeform-stage {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
-    max-width: 900px;
+    max-width: 960px;
     min-height: 100vh;
     margin: 0 auto;
-    padding: calc(env(safe-area-inset-top, 12px) + 8px) 20px calc(env(safe-area-inset-bottom, 20px) + 16px);
+    padding: calc(env(safe-area-inset-top, 12px) + 8px) 20px calc(env(safe-area-inset-bottom, 20px) + 18px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
   }
 
-  /* Floating Minimal Top Bar (No boxes!) */
+  /* Minimal Floating HUD */
   .floating-hud {
     display: flex;
     align-items: center;
@@ -126,7 +176,6 @@
     letter-spacing: 0.3px;
   }
 
-  /* Stepping-Stone Level Dots (4 to 8 letters) */
   .level-stones {
     display: flex;
     align-items: center;
@@ -177,10 +226,6 @@
     touch-action: manipulation;
   }
 
-  .ghost-pill:hover {
-    background: var(--surface-pill-hover);
-  }
-
   .ghost-pill:active {
     transform: scale(0.96);
   }
@@ -190,7 +235,7 @@
     color: var(--accent-rose);
   }
 
-  /* Freeform Play Center (Character + Word Stage) */
+  /* Freeform Play Center (Shifted slightly right on wide screens so giant Pip shines bottom-left) */
   .play-canvas {
     flex: 1;
     display: flex;
@@ -198,78 +243,28 @@
     align-items: center;
     justify-content: center;
     gap: 22px;
-    padding: 8px 0;
-  }
-
-  /* Pip Floating Directly on Screen with Thought Cloud */
-  .pip-hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    max-width: 680px;
-    width: 100%;
-  }
-
-  .pip-character {
-    width: 104px;
-    height: 116px;
-    flex-shrink: 0;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: transform 0.2s ease;
-  }
-
-  .pip-character:active {
-    transform: scale(0.94);
-  }
-
-  @keyframes pipFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
-  }
-
-  @keyframes pipBounce {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    30% { transform: translateY(-14px) rotate(-5deg); }
-    65% { transform: translateY(-6px) rotate(5deg); }
-  }
-
-  @keyframes pipTalk {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(0.32); }
-  }
-
-  .pip-character svg {
-    animation: pipFloat 3.4s ease-in-out infinite;
-  }
-
-  .pip-bouncing svg {
-    animation: pipBounce 0.5s ease infinite !important;
-  }
-
-  .pip-talking #pip-mouth {
-    transform-origin: center;
-    animation: pipTalk 0.2s ease infinite;
+    padding: 8px 0 36px 130px;
   }
 
   .pip-voice-strip {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 10px;
+    max-width: 640px;
   }
 
   .pip-prompt-text {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.32rem;
+    font-weight: 800;
     line-height: 1.35;
     color: var(--text-primary);
     margin: 0;
   }
 
   .pip-sub-hint {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     color: var(--text-secondary);
     margin: 0;
   }
@@ -277,13 +272,14 @@
   .sound-chips {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
   }
 
   .sound-chip {
     border: none;
     border-radius: 999px;
-    padding: 10px 18px;
+    padding: 11px 18px;
     font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
@@ -303,6 +299,11 @@
     color: var(--accent-amber);
   }
 
+  .chip-spell {
+    background: var(--accent-green-soft);
+    color: var(--accent-green);
+  }
+
   .chip-snail {
     background: var(--accent-teal-soft);
     color: var(--accent-teal);
@@ -313,7 +314,7 @@
     color: var(--accent-rose);
   }
 
-  /* Freeform Chunk Pebbles & Letter Blanks (No heavy rectangular frames) */
+  /* Freeform Chunk Pebbles & Letter Blanks */
   .interactive-zone {
     width: 100%;
     display: flex;
@@ -381,10 +382,9 @@
     color: var(--accent-rose);
     font-size: 1.35rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
   }
 
-  /* Open Underline Sound Slots (No boxed grids!) */
+  /* Open Underline Sound Slots */
   .word-river {
     display: flex;
     flex-wrap: wrap;
@@ -421,7 +421,7 @@
   }
 
   .letter-line.current-slot {
-    transform: scale(1.1);
+    transform: scale(1.12);
   }
 
   /* Floating Pebble Keyboard */
@@ -482,7 +482,6 @@
     animation: gentleWobble 0.32s ease;
   }
 
-  /* Big Round Next Button */
   .go-pill {
     border: none;
     border-radius: 999px;
@@ -501,13 +500,12 @@
     box-shadow: 0 2px 0 var(--pebble-shadow);
   }
 
-  /* Bottom Pod Dots */
   .pod-footer {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding-top: 6px;
+    padding-left: 130px;
   }
 
   .star-dot {
@@ -573,28 +571,33 @@
     cursor: pointer;
   }
 
-  @media (max-width: 640px) {
-    .pip-hero {
-      flex-direction: column;
-      text-align: center;
+  @media (max-width: 760px) {
+    .giant-pip-corner {
+      width: 190px;
+      height: 215px;
+      left: -26px;
+      bottom: -24px;
     }
-    .pip-voice-strip {
-      align-items: center;
+    .play-canvas {
+      padding: 4px 0 110px 0;
+    }
+    .pod-footer {
+      padding-left: 90px;
     }
     .pebble-word {
       font-size: 2.2rem;
-      padding: 16px 24px;
-      min-width: 90px;
+      padding: 15px 22px;
+      min-width: 86px;
     }
     .letter-pebble {
-      width: 68px;
-      height: 68px;
-      font-size: 2.05rem;
+      width: 66px;
+      height: 66px;
+      font-size: 2rem;
     }
     .letter-line {
-      width: 44px;
-      height: 60px;
-      font-size: 2.2rem;
+      width: 42px;
+      height: 58px;
+      font-size: 2.15rem;
     }
   }
 </style>
@@ -606,6 +609,39 @@
   <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
     <path d="M0,160 C360,40 720,260 1440,110 L1440,400 L0,400 Z" fill="var(--bg-hill-back)" />
     <path d="M0,240 C480,330 960,140 1440,250 L1440,400 L0,400 Z" fill="var(--bg-hill-front)" />
+  </svg>
+</div>
+
+<!-- Giant Pip Tucked into Bottom-Left Corner -->
+<div class="giant-pip-corner" id="pip-avatar" role="button" tabindex="0" title="Tap Pip for squeaky Minion babble!">
+  <svg viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sprout Hair -->
+    <path d="M44 14 C40 4, 32 4, 30 9" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M50 13 C50 3, 50 2, 50 7" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M56 14 C60 4, 68 4, 70 9" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Body -->
+    <rect x="20" y="14" width="60" height="84" rx="30" fill="var(--pip-body)"/>
+    <!-- Overalls -->
+    <path d="M20 66 H80 V72 C80 87, 67 98, 50 98 C33 98, 20 87, 20 72 V66 Z" fill="var(--pip-overall)"/>
+    <rect x="32" y="55" width="36" height="18" rx="4" fill="var(--pip-overall)"/>
+    <line x1="22" y1="49" x2="35" y2="58" stroke="var(--pip-overall)" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="78" y1="49" x2="65" y2="58" stroke="var(--pip-overall)" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="35" cy="58" r="2.5" fill="#1C1917"/>
+    <circle cx="65" cy="58" r="2.5" fill="#1C1917"/>
+    <!-- Goggle Strap & Big Expressive Eye -->
+    <rect x="18" y="30" width="64" height="9" rx="4.5" fill="#3B312B"/>
+    <circle cx="50" cy="35" r="17.5" fill="#C2B6A8"/>
+    <circle cx="50" cy="35" r="12.8" fill="#FFFDF8"/>
+    <circle cx="53" cy="35" r="6" fill="#5C4033"/>
+    <circle cx="55.5" cy="32.5" r="2.3" fill="#FFFDF8"/>
+    <!-- Rosy Cheeks -->
+    <ellipse cx="30" cy="48" rx="5" ry="3" fill="#EA9A8D" opacity="0.85"/>
+    <ellipse cx="70" cy="48" rx="5" ry="3" fill="#EA9A8D" opacity="0.85"/>
+    <!-- Animated Mouth -->
+    <path id="pip-mouth" d="M40 49 Q50 59 60 49" stroke="#3B312B" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+    <!-- Waving Arms -->
+    <path d="M20 60 Q7 65 11 77" stroke="var(--pip-body)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M80 58 Q94 46 90 36" stroke="var(--pip-body)" stroke-width="6.5" stroke-linecap="round"/>
   </svg>
 </div>
 
@@ -638,43 +674,14 @@
 
   <!-- Open Freeform Play Canvas -->
   <main class="play-canvas">
-    <!-- Pip Character + Voice Controls -->
-    <section class="pip-hero">
-      <div class="pip-character" id="pip-avatar" role="button" tabindex="0" title="Tap Pip!">
-        <svg width="104" height="116" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M44 14 C40 4, 32 4, 30 9" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M50 13 C50 3, 50 2, 50 7" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M56 14 C60 4, 68 4, 70 9" stroke="#C5B39E" stroke-width="3.5" stroke-linecap="round"/>
-          <rect x="22" y="14" width="56" height="78" rx="28" fill="var(--pip-body)"/>
-          <path d="M22 64 H78 V68 C78 82, 66 92, 50 92 C34 92, 22 82, 22 68 V64 Z" fill="var(--pip-overall)"/>
-          <rect x="33" y="54" width="34" height="16" rx="4" fill="var(--pip-overall)"/>
-          <line x1="24" y1="48" x2="36" y2="57" stroke="var(--pip-overall)" stroke-width="6" stroke-linecap="round"/>
-          <line x1="76" y1="48" x2="64" y2="57" stroke="var(--pip-overall)" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="36" cy="57" r="2.5" fill="#1C1917"/>
-          <circle cx="64" cy="57" r="2.5" fill="#1C1917"/>
-          <rect x="20" y="31" width="60" height="8" rx="4" fill="#3B312B"/>
-          <circle cx="50" cy="35" r="16" fill="#C2B6A8"/>
-          <circle cx="50" cy="35" r="11.5" fill="#FFFDF8"/>
-          <circle cx="52" cy="35" r="5.5" fill="#5C4033"/>
-          <circle cx="54" cy="33" r="2" fill="#FFFDF8"/>
-          <ellipse cx="32" cy="47" rx="4.5" ry="2.8" fill="#EA9A8D" opacity="0.8"/>
-          <ellipse cx="68" cy="47" rx="4.5" ry="2.8" fill="#EA9A8D" opacity="0.8"/>
-          <path id="pip-mouth" d="M41 48 Q50 56 59 48" stroke="#3B312B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-          <path d="M22 58 Q10 64 13 74" stroke="var(--pip-body)" stroke-width="6" stroke-linecap="round"/>
-          <path d="M78 58 Q90 64 87 74" stroke="var(--pip-body)" stroke-width="6" stroke-linecap="round"/>
-          <rect x="33" y="91" width="13" height="9" rx="4.5" fill="#3B312B"/>
-          <rect x="54" y="91" width="13" height="9" rx="4.5" fill="#3B312B"/>
-        </svg>
-      </div>
-
-      <div class="pip-voice-strip">
-        <p class="pip-prompt-text" id="pip-text">Bello! Tap each colorful pebble to hear the pieces!</p>
-        <p class="pip-sub-hint" id="pip-clue-line">A green animal that hops and says ribbit</p>
-        <div class="sound-chips">
-          <button type="button" class="sound-chip chip-hear" id="btn-speak-normal">🔊 Hear Word</button>
-          <button type="button" class="sound-chip chip-snail" id="btn-speak-snail">🐌 Snail Chunks</button>
-          <button type="button" class="sound-chip chip-clue" id="btn-speak-clue">💡 Clue</button>
-        </div>
+    <section class="pip-voice-strip">
+      <p class="pip-prompt-text" id="pip-text">Bello! Tap each pebble to hear the chunks!</p>
+      <p class="pip-sub-hint" id="pip-clue-line">A green animal that hops and says ribbit</p>
+      <div class="sound-chips">
+        <button type="button" class="sound-chip chip-spell" id="btn-spell-letters">🔤 Spell Letters</button>
+        <button type="button" class="sound-chip chip-hear" id="btn-speak-normal">🔊 Hear Word</button>
+        <button type="button" class="sound-chip chip-snail" id="btn-speak-snail">🐌 Snail Chunks</button>
+        <button type="button" class="sound-chip chip-clue" id="btn-speak-clue">💡 Clue</button>
       </div>
     </section>
 
@@ -694,7 +701,7 @@
       <button type="button" class="ghost-pill" id="close-jar-btn">Done ✓</button>
     </div>
     <p style="margin:0; color:var(--text-secondary); font-size:0.95rem;">
-      Tap any star word to hear Pip say it!
+      Tap any star word to hear Pip spell and say it!
     </p>
     <div class="jar-words" id="jar-words-list"></div>
   </div>
@@ -703,7 +710,7 @@
 <script>
 const VOCAB = {"1":[{"w":"frog","c":["fr","og"],"cat":"Animals","h":"A green animal that hops and says ribbit"},{"w":"star","c":["st","ar"],"cat":"Nature","h":"It twinkles brightly in the night sky"},{"w":"milk","c":["m","ilk"],"cat":"Food","h":"A white drink that comes from cows"},{"w":"tree","c":["tr","ee"],"cat":"Nature","h":"A tall plant with leaves, bark, and branches"},{"w":"moon","c":["m","oon"],"cat":"Nature","h":"The round glowing light in the night sky"},{"w":"fish","c":["f","ish"],"cat":"Animals","h":"It swims in the water with fins and gills"},{"w":"bear","c":["b","ear"],"cat":"Animals","h":"A big furry animal that loves honey and berries"},{"w":"duck","c":["d","uck"],"cat":"Animals","h":"A yellow or white bird that swims and quacks"},{"w":"bird","c":["b","ird"],"cat":"Animals","h":"An animal with feathers and wings that flies"},{"w":"lion","c":["li","on"],"cat":"Animals","h":"A big wild cat with a golden mane that roars"},{"w":"wolf","c":["w","olf"],"cat":"Animals","h":"A wild dog-like animal that howls at the moon"},{"w":"deer","c":["d","eer"],"cat":"Animals","h":"A gentle forest animal with spots or antlers"},{"w":"goat","c":["g","oat"],"cat":"Animals","h":"A farm animal with horns and a little beard"},{"w":"lamb","c":["l","amb"],"cat":"Animals","h":"A soft, fluffy baby sheep"},{"w":"crab","c":["cr","ab"],"cat":"Animals","h":"A sea creature with sideways walk and pinchers"},{"w":"seal","c":["s","eal"],"cat":"Animals","h":"A playful sea animal that claps its flippers"},{"w":"swan","c":["sw","an"],"cat":"Animals","h":"A graceful white bird with a long curved neck"},{"w":"crow","c":["cr","ow"],"cat":"Animals","h":"A clever black bird that says caw-caw"},{"w":"hawk","c":["h","awk"],"cat":"Animals","h":"A sharp-eyed bird that soars high in the sky"},{"w":"moth","c":["m","oth"],"cat":"Animals","h":"A fuzzy night insect drawn to warm lights"},{"w":"wasp","c":["w","asp"],"cat":"Animals","h":"A yellow and black buzzing insect"},{"w":"worm","c":["w","orm"],"cat":"Animals","h":"A wiggly pink creature that lives in garden soil"},{"w":"toad","c":["t","oad"],"cat":"Animals","h":"A bumpy cousin of the frog"},{"w":"pony","c":["po","ny"],"cat":"Animals","h":"A small, friendly horse"},{"w":"rain","c":["r","ain"],"cat":"Nature","h":"Water drops falling from dark clouds"},{"w":"snow","c":["sn","ow"],"cat":"Nature","h":"Cold white flakes that fall in winter"},{"w":"wind","c":["w","ind"],"cat":"Nature","h":"Moving air that blows leaves across the yard"},{"w":"lake","c":["l","ake"],"cat":"Nature","h":"A large body of calm fresh water"},{"w":"hill","c":["h","ill"],"cat":"Nature","h":"A small grassy bump of land to climb"},{"w":"rock","c":["r","ock"],"cat":"Nature","h":"A hard stone found on the ground"},{"w":"sand","c":["s","and"],"cat":"Nature","h":"Tiny grains on the beach used for castles"},{"w":"leaf","c":["l","eaf"],"cat":"Nature","h":"Green part of a plant that turns orange in autumn"},{"w":"seed","c":["s","eed"],"cat":"Nature","h":"A tiny speck planted in soil to grow a flower"},{"w":"root","c":["r","oot"],"cat":"Nature","h":"The part of a tree hidden under the ground"},{"w":"bush","c":["b","ush"],"cat":"Nature","h":"A short, leafy green shrub"},{"w":"pond","c":["p","ond"],"cat":"Nature","h":"A small pool of water where frogs live"},{"w":"wave","c":["w","ave"],"cat":"Nature","h":"Rolling water splashing onto the sandy shore"},{"w":"wood","c":["w","ood"],"cat":"Nature","h":"Hard material that comes from tree trunks"},{"w":"moss","c":["m","oss"],"cat":"Nature","h":"Soft green carpet growing on damp forest stones"},{"w":"pine","c":["p","ine"],"cat":"Nature","h":"An evergreen tree with needles and cones"},{"w":"cake","c":["c","ake"],"cat":"Food","h":"A sweet birthday treat with frosting and candles"},{"w":"pear","c":["p","ear"],"cat":"Food","h":"A sweet green or yellow fruit shaped like a bell"},{"w":"plum","c":["pl","um"],"cat":"Food","h":"A round purple fruit with a pit inside"},{"w":"corn","c":["c","orn"],"cat":"Food","h":"Yellow kernels growing on a cob"},{"w":"peas","c":["p","eas"],"cat":"Food","h":"Tiny round green veggies inside a pod"},{"w":"bean","c":["b","ean"],"cat":"Food","h":"A smooth seed cooked in soups and stews"},{"w":"rice","c":["r","ice"],"cat":"Food","h":"Tiny white grains eaten with a spoon or chopsticks"},{"w":"soup","c":["s","oup"],"cat":"Food","h":"Warm liquid food eaten from a bowl"},{"w":"salt","c":["s","alt"],"cat":"Food","h":"White crystals sprinkled to add flavor"},{"w":"lime","c":["l","ime"],"cat":"Food","h":"A small sour green citrus fruit"},{"w":"oats","c":["o","ats"],"cat":"Food","h":"Healthy grains cooked into warm porridge"},{"w":"mint","c":["m","int"],"cat":"Food","h":"A cool, fresh-smelling green herb"},{"w":"loaf","c":["l","oaf"],"cat":"Food","h":"A whole baked block of yummy bread"},{"w":"door","c":["d","oor"],"cat":"Home","h":"You open and close this to enter a room"},{"w":"roof","c":["r","oof"],"cat":"Home","h":"The top cover of a house that keeps rain out"},{"w":"wall","c":["w","all"],"cat":"Home","h":"The upright side of a room where pictures hang"},{"w":"lamp","c":["l","amp"],"cat":"Home","h":"A light you switch on when it gets dark"},{"w":"sofa","c":["so","fa"],"cat":"Home","h":"A big soft couch for sitting with family"},{"w":"desk","c":["d","esk"],"cat":"Home","h":"A table where you draw, read, and write"},{"w":"bath","c":["b","ath"],"cat":"Home","h":"A tub filled with warm soapy water"},{"w":"soap","c":["s","oap"],"cat":"Home","h":"Bubbly bar used to wash hands clean"},{"w":"comb","c":["c","omb"],"cat":"Home","h":"Teeth on a handle used to tidy hair"},{"w":"fork","c":["f","ork"],"cat":"Home","h":"A utensil with prongs for picking up food"},{"w":"bowl","c":["b","owl"],"cat":"Home","h":"A deep round dish for cereal or soup"},{"w":"dish","c":["d","ish"],"cat":"Home","h":"A plate used for serving yummy meals"},{"w":"bell","c":["b","ell"],"cat":"Home","h":"It rings ding-dong when you shake it"},{"w":"lock","c":["l","ock"],"cat":"Home","h":"You turn a key inside this to keep things safe"},{"w":"yard","c":["y","ard"],"cat":"Home","h":"The grassy outdoor garden around a house"},{"w":"gate","c":["g","ate"],"cat":"Home","h":"A small outdoor door in a garden fence"},{"w":"tent","c":["t","ent"],"cat":"Home","h":"A fabric shelter used when camping outdoors"},{"w":"baby","c":["ba","by"],"cat":"Family","h":"A tiny newborn child who sleeps and coos"},{"w":"aunt","c":["a","unt"],"cat":"Family","h":"Your mom or dad's sister"},{"w":"girl","c":["g","irl"],"cat":"Family","h":"A young female child"},{"w":"boys","c":["b","oys"],"cat":"Family","h":"Young male children playing together"},{"w":"kids","c":["k","ids"],"cat":"Family","h":"Children learning and having fun"},{"w":"hand","c":["h","and"],"cat":"Body","h":"At the end of your arm with five fingers"},{"w":"foot","c":["f","oot"],"cat":"Body","h":"At the bottom of your leg inside your shoe"},{"w":"nose","c":["n","ose"],"cat":"Body","h":"In the middle of your face for smelling flowers"},{"w":"ears","c":["e","ars"],"cat":"Body","h":"Two parts on your head for listening to music"},{"w":"eyes","c":["e","yes"],"cat":"Body","h":"You blink them and use them to see colors"},{"w":"hair","c":["h","air"],"cat":"Body","h":"Strands growing on top of your head"},{"w":"neck","c":["n","eck"],"cat":"Body","h":"Connects your head to your shoulders"},{"w":"knee","c":["kn","ee"],"cat":"Body","h":"The bendy joint in the middle of your leg"},{"w":"toes","c":["t","oes"],"cat":"Body","h":"Ten little digits at the ends of your feet"},{"w":"chin","c":["ch","in"],"cat":"Body","h":"The bottom tip of your face below your mouth"},{"w":"blue","c":["bl","ue"],"cat":"Colors","h":"The color of a clear daytime sky and ocean"},{"w":"pink","c":["p","ink"],"cat":"Colors","h":"A soft rosy color like strawberry ice cream"},{"w":"gold","c":["g","old"],"cat":"Colors","h":"A shiny yellow color like a treasure coin"},{"w":"gray","c":["gr","ay"],"cat":"Colors","h":"The color of rainy clouds and little mice"},{"w":"teal","c":["t","eal"],"cat":"Colors","h":"A calm mix of blue and green"},{"w":"four","c":["f","our"],"cat":"Numbers","h":"The number that comes right after three"},{"w":"five","c":["f","ive"],"cat":"Numbers","h":"The number of fingers on one hand"},{"w":"nine","c":["n","ine"],"cat":"Numbers","h":"One less than ten"},{"w":"zero","c":["ze","ro"],"cat":"Numbers","h":"The number meaning none at all"},{"w":"jump","c":["j","ump"],"cat":"Actions","h":"Push off the ground with both feet into the air"},{"w":"swim","c":["sw","im"],"cat":"Actions","h":"Move smoothly through water using arms and legs"},{"w":"sing","c":["s","ing"],"cat":"Actions","h":"Make musical tunes with your voice"},{"w":"clap","c":["cl","ap"],"cat":"Actions","h":"Hit your hands together to cheer"},{"w":"read","c":["r","ead"],"cat":"Actions","h":"Look at letters and understand the story"},{"w":"draw","c":["dr","aw"],"cat":"Actions","h":"Make pictures using crayons or pencils"},{"w":"play","c":["pl","ay"],"cat":"Actions","h":"Have fun with games, toys, or friends"},{"w":"walk","c":["w","alk"],"cat":"Actions","h":"Move forward one step at a time"},{"w":"skip","c":["sk","ip"],"cat":"Actions","h":"Hop lightly from one foot to the other"},{"w":"hold","c":["h","old"],"cat":"Actions","h":"Keep something gently in your hands"},{"w":"ball","c":["b","all"],"cat":"Toys","h":"A round toy you can bounce, throw, or kick"},{"w":"doll","c":["d","oll"],"cat":"Toys","h":"A small toy person you can dress and care for"},{"w":"kite","c":["k","ite"],"cat":"Toys","h":"A light flying toy on a string in the breeze"},{"w":"drum","c":["dr","um"],"cat":"Toys","h":"A musical toy you tap with sticks to make beats"},{"w":"game","c":["g","ame"],"cat":"Toys","h":"A fun activity with rules to play together"},{"w":"book","c":["b","ook"],"cat":"Toys","h":"Pages filled with stories and pictures"},{"w":"gift","c":["g","ift"],"cat":"Toys","h":"A wrapped surprise present for someone special"},{"w":"sled","c":["sl","ed"],"cat":"Toys","h":"A flat runner used to glide down snowy hills"},{"w":"boat","c":["b","oat"],"cat":"Travel","h":"A vessel that floats and sails across water"},{"w":"ship","c":["sh","ip"],"cat":"Travel","h":"A very large boat that crosses the ocean"},{"w":"bike","c":["b","ike"],"cat":"Travel","h":"Two wheels you pedal with your feet"},{"w":"road","c":["r","oad"],"cat":"Travel","h":"A smooth path where cars and buses drive"},{"w":"coat","c":["c","oat"],"cat":"Clothes","h":"A warm jacket worn over clothes outside"},{"w":"shoe","c":["sh","oe"],"cat":"Clothes","h":"Worn on your foot with socks to protect it"},{"w":"sock","c":["s","ock"],"cat":"Clothes","h":"Soft knit covering worn inside shoes"},{"w":"belt","c":["b","elt"],"cat":"Clothes","h":"A strap worn around the waist"}],"2":[{"w":"apple","c":["ap","ple"],"cat":"Food","h":"A crunchy red or green fruit with tiny seeds inside"},{"w":"train","c":["tr","ain"],"cat":"Travel","h":"Long linked cars riding fast on steel tracks"},{"w":"cloud","c":["cl","oud"],"cat":"Nature","h":"A fluffy white shape floating high in the sky"},{"w":"smile","c":["sm","ile"],"cat":"Feelings","h":"Curve your lips up when you feel joyful"},{"w":"tiger","c":["ti","ger"],"cat":"Animals","h":"A big orange wild cat with bold black stripes"},{"w":"bread","c":["br","ead"],"cat":"Food","h":"Baked golden slices used for yummy sandwiches"},{"w":"horse","c":["h","orse"],"cat":"Animals","h":"A tall animal that gallops and neighs"},{"w":"sheep","c":["sh","eep"],"cat":"Animals","h":"A woolly farm animal that says baa"},{"w":"mouse","c":["m","ouse"],"cat":"Animals","h":"A tiny squeaky creature with a long thin tail"},{"w":"whale","c":["wh","ale"],"cat":"Animals","h":"The largest ocean animal that spouts water"},{"w":"shark","c":["sh","ark"],"cat":"Animals","h":"A fast ocean swimmer with sharp fins"},{"w":"snake","c":["sn","ake"],"cat":"Animals","h":"A long slithering reptile with no legs"},{"w":"snail","c":["sn","ail"],"cat":"Animals","h":"A slow garden creature carrying a spiral shell"},{"w":"zebra","c":["ze","bra"],"cat":"Animals","h":"A striped black-and-white African horse"},{"w":"koala","c":["ko","a","la"],"cat":"Animals","h":"A fuzzy tree-climbing bear from Australia"},{"w":"panda","c":["pan","da"],"cat":"Animals","h":"A black-and-white bear that munches bamboo"},{"w":"eagle","c":["ea","gle"],"cat":"Animals","h":"A giant bird with wide wings soaring over mountains"},{"w":"goose","c":["g","oose"],"cat":"Animals","h":"A large water bird with a loud honk"},{"w":"robin","c":["rob","in"],"cat":"Animals","h":"A cheerful garden bird with a red-orange chest"},{"w":"otter","c":["ot","ter"],"cat":"Animals","h":"A playful river swimmer that floats on its back"},{"w":"camel","c":["cam","el"],"cat":"Animals","h":"A desert animal with humps on its back"},{"w":"hippo","c":["hip","po"],"cat":"Animals","h":"A huge river animal that loves muddy water"},{"w":"rhino","c":["rhi","no"],"cat":"Animals","h":"A heavy gray animal with a horn on its nose"},{"w":"llama","c":["lla","ma"],"cat":"Animals","h":"A woolly mountain animal with tall ears"},{"w":"gecko","c":["geck","o"],"cat":"Animals","h":"A tiny lizard that can climb smooth walls"},{"w":"river","c":["riv","er"],"cat":"Nature","h":"Flowing fresh water winding toward the sea"},{"w":"ocean","c":["o","cean"],"cat":"Nature","h":"Vast deep salt water covering most of Earth"},{"w":"beach","c":["b","each"],"cat":"Nature","h":"Warm sandy shore where ocean waves splash"},{"w":"grass","c":["gr","ass"],"cat":"Nature","h":"Soft green blades growing across parks and yards"},{"w":"plant","c":["pl","ant"],"cat":"Nature","h":"A living green thing with roots, stem, and leaves"},{"w":"stone","c":["st","one"],"cat":"Nature","h":"A smooth small rock skipped across water"},{"w":"earth","c":["e","arth"],"cat":"Nature","h":"Our round home planet of land and blue seas"},{"w":"storm","c":["st","orm"],"cat":"Nature","h":"Loud thunder, bright lightning, and heavy rain"},{"w":"frost","c":["fr","ost"],"cat":"Nature","h":"Sparkling ice crystals on cold winter mornings"},{"w":"shade","c":["sh","ade"],"cat":"Nature","h":"Cool shadow under a big leafy tree"},{"w":"bloom","c":["bl","oom"],"cat":"Nature","h":"When a flower bud opens its colorful petals"},{"w":"acorn","c":["a","corn"],"cat":"Nature","h":"A little brown nut that grows into an oak tree"},{"w":"peach","c":["p","each"],"cat":"Food","h":"A sweet fuzzy pink-orange summer fruit"},{"w":"grape","c":["gr","ape"],"cat":"Food","h":"Small juicy purple or green fruit in bunches"},{"w":"lemon","c":["lem","on"],"cat":"Food","h":"A bright yellow fruit with a tangy sour taste"},{"w":"mango","c":["man","go"],"cat":"Food","h":"A sweet tropical fruit with golden orange flesh"},{"w":"melon","c":["mel","on"],"cat":"Food","h":"A big round juicy fruit sliced into wedges"},{"w":"berry","c":["ber","ry"],"cat":"Food","h":"A tiny sweet fruit like blueberry or raspberry"},{"w":"honey","c":["hon","ey"],"cat":"Food","h":"Sweet golden syrup made by busy bees"},{"w":"sugar","c":["sug","ar"],"cat":"Food","h":"Sweet white crystals baked into treats"},{"w":"water","c":["wa","ter"],"cat":"Food","h":"Clear refreshing drink every living thing needs"},{"w":"juice","c":["j","uice"],"cat":"Food","h":"Sweet drink squeezed from fresh oranges or apples"},{"w":"pasta","c":["pas","ta"],"cat":"Food","h":"Twisty noodles cooked in boiling water"},{"w":"pizza","c":["piz","za"],"cat":"Food","h":"Round baked flatbread topped with melted cheese"},{"w":"salad","c":["sal","ad"],"cat":"Food","h":"A bowl of crisp fresh leaves and veggies"},{"w":"toast","c":["t","oast"],"cat":"Food","h":"Warm crispy bread browned in a toaster"},{"w":"donut","c":["do","nut"],"cat":"Food","h":"A sweet ring-shaped pastry with glaze"},{"w":"chair","c":["ch","air"],"cat":"Home","h":"A seat with four legs and a comfy back"},{"w":"table","c":["ta","ble"],"cat":"Home","h":"Flat top on legs where family gathers to eat"},{"w":"couch","c":["c","ouch"],"cat":"Home","h":"A wide cushioned sofa for cozy storytime"},{"w":"floor","c":["fl","oor"],"cat":"Home","h":"The flat ground inside a room you walk on"},{"w":"clock","c":["cl","ock"],"cat":"Home","h":"Hands and numbers on the wall showing the time"},{"w":"brush","c":["br","ush"],"cat":"Home","h":"Bristles on a handle for hair or painting"},{"w":"towel","c":["tow","el"],"cat":"Home","h":"Soft cloth used to dry off after a bath"},{"w":"spoon","c":["sp","oon"],"cat":"Home","h":"Round scoop utensil for soup and yogurt"},{"w":"knife","c":["kn","ife"],"cat":"Home","h":"Table tool used with a fork to spread butter"},{"w":"plate","c":["pl","ate"],"cat":"Home","h":"Flat round dish that holds your dinner"},{"w":"glass","c":["gl","ass"],"cat":"Home","h":"Clear cup used for drinking cool water"},{"w":"shelf","c":["sh","elf"],"cat":"Home","h":"A flat board on the wall holding books and toys"},{"w":"quilt","c":["qu","ilt"],"cat":"Home","h":"A warm stitched blanket on your bed"},{"w":"broom","c":["br","oom"],"cat":"Home","h":"Long-handled brush for sweeping crumbs off floors"},{"w":"child","c":["ch","ild"],"cat":"Family","h":"A young boy or girl growing and learning"},{"w":"uncle","c":["un","cle"],"cat":"Family","h":"Your mom or dad's brother"},{"w":"heart","c":["h","eart"],"cat":"Body","h":"Beats thump-thump inside your chest"},{"w":"brain","c":["br","ain"],"cat":"Body","h":"Inside your head helping you think, dream, and learn"},{"w":"tooth","c":["t","ooth"],"cat":"Body","h":"One white chomper inside your mouth"},{"w":"teeth","c":["t","eeth"],"cat":"Body","h":"All the white chompers you brush every morning"},{"w":"mouth","c":["m","outh"],"cat":"Body","h":"You use it to speak, sing, smile, and eat"},{"w":"thumb","c":["th","umb"],"cat":"Body","h":"The short thick finger on the side of your hand"},{"w":"elbow","c":["el","bow"],"cat":"Body","h":"The bendy middle joint of your arm"},{"w":"ankle","c":["an","kle"],"cat":"Body","h":"The joint connecting your leg to your foot"},{"w":"cheek","c":["ch","eek"],"cat":"Body","h":"The soft side of your face below your eye"},{"w":"green","c":["gr","een"],"cat":"Colors","h":"The soothing color of leaves, frogs, and grass"},{"w":"white","c":["wh","ite"],"cat":"Colors","h":"The bright color of fresh snow and fluffy clouds"},{"w":"black","c":["bl","ack"],"cat":"Colors","h":"The dark color of the midnight sky"},{"w":"brown","c":["br","own"],"cat":"Colors","h":"The warm color of tree bark and cocoa"},{"w":"amber","c":["am","ber"],"cat":"Colors","h":"A warm golden-orange sunset glow"},{"w":"coral","c":["cor","al"],"cat":"Colors","h":"A gentle warm pinky-orange ocean shade"},{"w":"three","c":["thr","ee"],"cat":"Numbers","h":"The number after two, like three little pigs"},{"w":"seven","c":["sev","en"],"cat":"Numbers","h":"Days in a full week from Monday to Sunday"},{"w":"eight","c":["ei","ght"],"cat":"Numbers","h":"The number of legs on an octopus"},{"w":"dance","c":["d","ance"],"cat":"Actions","h":"Move your body happily to music"},{"w":"laugh","c":["l","augh"],"cat":"Actions","h":"Make happy ha-ha sounds when something is funny"},{"w":"sleep","c":["sl","eep"],"cat":"Actions","h":"Close your eyes at night and rest deeply"},{"w":"dream","c":["dr","eam"],"cat":"Actions","h":"Stories your mind imagines while asleep"},{"w":"think","c":["th","ink"],"cat":"Actions","h":"Use your brain to solve puzzles and wonder"},{"w":"speak","c":["sp","eak"],"cat":"Actions","h":"Say words aloud to share your thoughts"},{"w":"write","c":["wr","ite"],"cat":"Actions","h":"Put letters and words onto paper"},{"w":"paint","c":["p","aint"],"cat":"Actions","h":"Swirl bright colors onto paper with a brush"},{"w":"climb","c":["cl","imb"],"cat":"Actions","h":"Use hands and feet to go up a ladder or hill"},{"w":"slide","c":["sl","ide"],"cat":"Actions","h":"Zoom smoothly down a playground chute"},{"w":"swing","c":["sw","ing"],"cat":"Actions","h":"Soar back and forth high on a park seat"},{"w":"catch","c":["c","atch"],"cat":"Actions","h":"Grab a tossed ball out of the air"},{"w":"throw","c":["thr","ow"],"cat":"Actions","h":"Toss a ball through the air to a friend"},{"w":"share","c":["sh","are"],"cat":"Actions","h":"Let friends play with your toys too"},{"w":"clean","c":["cl","ean"],"cat":"Actions","h":"Wash and tidy until everything sparkles"},{"w":"build","c":["b","uild"],"cat":"Actions","h":"Stack blocks or bricks to make a tower"},{"w":"block","c":["bl","ock"],"cat":"Toys","h":"A wooden cube stacked to build castles"},{"w":"teddy","c":["ted","dy"],"cat":"Toys","h":"A soft plush bear to cuddle at bedtime"},{"w":"robot","c":["ro","bot"],"cat":"Toys","h":"A clever mechanical helper with blinking lights"},{"w":"chess","c":["ch","ess"],"cat":"Toys","h":"A board game with kings, queens, and knights"},{"w":"plane","c":["pl","ane"],"cat":"Travel","h":"An aircraft with wings flying above the clouds"},{"w":"truck","c":["tr","uck"],"cat":"Travel","h":"A big sturdy vehicle that carries heavy loads"},{"w":"wheel","c":["wh","eel"],"cat":"Travel","h":"A round circle that rolls cars and bikes forward"},{"w":"shirt","c":["sh","irt"],"cat":"Clothes","h":"Top clothing with sleeves and buttons"},{"w":"pants","c":["p","ants"],"cat":"Clothes","h":"Clothing covering both legs"},{"w":"dress","c":["dr","ess"],"cat":"Clothes","h":"A one-piece outfit with a skirt"},{"w":"scarf","c":["sc","arf"],"cat":"Clothes","h":"A warm cozy wrap worn around your neck"},{"w":"glove","c":["gl","ove"],"cat":"Clothes","h":"Keeps all five fingers warm in winter"},{"w":"boots","c":["b","oots"],"cat":"Clothes","h":"Sturdy shoes for splashing in rainy puddles"},{"w":"crown","c":["cr","own"],"cat":"Clothes","h":"A shiny golden headpiece worn by kings and queens"},{"w":"happy","c":["hap","py"],"cat":"Feelings","h":"Feeling cheerful, sunny, and full of joy"},{"w":"brave","c":["br","ave"],"cat":"Feelings","h":"Trying something new even when it feels tricky"},{"w":"proud","c":["pr","oud"],"cat":"Feelings","h":"Feeling great about hard work you accomplished"},{"w":"quiet","c":["qui","et"],"cat":"Feelings","h":"Calm and soft with very little noise"}],"3":[{"w":"rabbit","c":["rab","bit"],"cat":"Animals","h":"A soft hopper with long ears and a cotton tail"},{"w":"monkey","c":["mon","key"],"cat":"Animals","h":"A playful tree-swinger with a long curly tail"},{"w":"kitten","c":["kit","ten"],"cat":"Animals","h":"A tiny fluffy baby cat that purrs"},{"w":"turtle","c":["tur","tle"],"cat":"Animals","h":"A slow reptile carrying a hard shell house"},{"w":"donkey","c":["don","key"],"cat":"Animals","h":"A sturdy farm animal with long ears that brays"},{"w":"parrot","c":["par","rot"],"cat":"Animals","h":"A colorful tropical bird that can copy words"},{"w":"pigeon","c":["pi","geon"],"cat":"Animals","h":"A plump city and park bird that coos softly"},{"w":"falcon","c":["fal","con"],"cat":"Animals","h":"A super-fast flying bird with sharp vision"},{"w":"walrus","c":["wal","rus"],"cat":"Animals","h":"An Arctic sea animal with long white tusks"},{"w":"beaver","c":["bea","ver"],"cat":"Animals","h":"A flat-tailed builder that makes river dams"},{"w":"badger","c":["bad","ger"],"cat":"Animals","h":"A striped woodland digger living in cozy burrows"},{"w":"gopher","c":["go","pher"],"cat":"Animals","h":"A furry little tunneler under grassy fields"},{"w":"weasel","c":["wea","sel"],"cat":"Animals","h":"A sleek, quick woodland animal with a long body"},{"w":"iguana","c":["i","gua","na"],"cat":"Animals","h":"A green spiky-backed tropical lizard"},{"w":"python","c":["py","thon"],"cat":"Animals","h":"A giant non-venomous snake that wraps around trees"},{"w":"salmon","c":["sal","mon"],"cat":"Animals","h":"A silver-pink fish that leaps up waterfalls"},{"w":"shrimp","c":["shr","imp"],"cat":"Animals","h":"A tiny curved pink sea swimmer"},{"w":"beetle","c":["bee","tle"],"cat":"Animals","h":"A shiny hard-shelled garden bug"},{"w":"spider","c":["spi","der"],"cat":"Animals","h":"An eight-legged weaver of silky webs"},{"w":"cicada","c":["ci","ca","da"],"cat":"Animals","h":"A summer insect that sings buzz-songs in trees"},{"w":"hornet","c":["hor","net"],"cat":"Animals","h":"A large striped wasp that builds paper nests"},{"w":"coyote","c":["coy","o","te"],"cat":"Animals","h":"A clever wild canine of hills and plains"},{"w":"jaguar","c":["jag","u","ar"],"cat":"Animals","h":"A spotted big cat of the rainforest"},{"w":"garden","c":["gar","den"],"cat":"Nature","h":"A sunny patch where flowers and veggies grow"},{"w":"forest","c":["for","est"],"cat":"Nature","h":"A thick woodland filled with tall shady trees"},{"w":"flower","c":["flow","er"],"cat":"Nature","h":"A colorful blooming blossom that bees visit"},{"w":"valley","c":["val","ley"],"cat":"Nature","h":"Low green land nestled between hills or mountains"},{"w":"island","c":["is","land"],"cat":"Nature","h":"Land surrounded all around by blue water"},{"w":"desert","c":["des","ert"],"cat":"Nature","h":"A dry sandy land with warm sun and cacti"},{"w":"stream","c":["str","eam"],"cat":"Nature","h":"A small clear brook babbling over pebbles"},{"w":"breeze","c":["br","eeze"],"cat":"Nature","h":"A gentle, cool, refreshing wind"},{"w":"puddle","c":["pud","dle"],"cat":"Nature","h":"A shallow pool of rainwater great for boots"},{"w":"pebble","c":["peb","ble"],"cat":"Nature","h":"A small smooth stone worn round by water"},{"w":"branch","c":["br","anch"],"cat":"Nature","h":"A wooden arm growing out from a tree trunk"},{"w":"bamboo","c":["bam","boo"],"cat":"Nature","h":"Tall hollow green stalks that pandas love to eat"},{"w":"cactus","c":["cac","tus"],"cat":"Nature","h":"A spiky green desert plant that stores water"},{"w":"clover","c":["clo","ver"],"cat":"Nature","h":"A lucky green field plant with three or four leaves"},{"w":"willow","c":["wil","low"],"cat":"Nature","h":"A graceful tree with long drooping branches"},{"w":"meadow","c":["mead","ow"],"cat":"Nature","h":"An open sunny field of wildflowers and grass"},{"w":"banana","c":["ba","na","na"],"cat":"Food","h":"A curved yellow fruit you peel to eat"},{"w":"orange","c":["or","ange"],"cat":"Food","h":"A round citrus fruit bursting with sweet juice"},{"w":"carrot","c":["car","rot"],"cat":"Food","h":"A crunchy orange root veggie rabbits love"},{"w":"potato","c":["po","ta","to"],"cat":"Food","h":"An earthy tuber mashed, baked, or roasted"},{"w":"tomato","c":["to","ma","to"],"cat":"Food","h":"A juicy red round fruit used in salads and sauce"},{"w":"cookie","c":["cook","ie"],"cat":"Food","h":"A sweet round baked treat with chocolate chips"},{"w":"muffin","c":["muf","fin"],"cat":"Food","h":"A soft small cup-shaped breakfast cake"},{"w":"waffle","c":["waf","fle"],"cat":"Food","h":"A crispy grid-patterned breakfast treat"},{"w":"butter","c":["but","ter"],"cat":"Food","h":"Creamy yellow spread made from churned cream"},{"w":"cheese","c":["ch","eese"],"cat":"Food","h":"Tasty yellow or white food made from milk"},{"w":"yogurt","c":["yo","gurt"],"cat":"Food","h":"Smooth, creamy spoonable dairy snack"},{"w":"cereal","c":["ce","re","al"],"cat":"Food","h":"Crunchy breakfast flakes eaten in a bowl of milk"},{"w":"noodle","c":["noo","dle"],"cat":"Food","h":"A long, slurpy ribbon of cooked pasta"},{"w":"pickle","c":["pick","le"],"cat":"Food","h":"A crunchy tangy cucumber soaked in brine"},{"w":"radish","c":["rad","ish"],"cat":"Food","h":"A crisp, peppery little red root veggie"},{"w":"turnip","c":["tur","nip"],"cat":"Food","h":"A round purple-and-white garden root"},{"w":"ginger","c":["gin","ger"],"cat":"Food","h":"A warm, spicy root used in tea and cookies"},{"w":"pepper","c":["pep","per"],"cat":"Food","h":"A sweet bell veggie or spicy table shaker"},{"w":"raisin","c":["rai","sin"],"cat":"Food","h":"A sweet dried grape wrinkled like a tiny gem"},{"w":"almond","c":["al","mond"],"cat":"Food","h":"A crunchy oval nut packed with healthy energy"},{"w":"window","c":["win","dow"],"cat":"Home","h":"Clear glass opening in a wall to see outside"},{"w":"pillow","c":["pil","low"],"cat":"Home","h":"A fluffy cushion where you rest your head at night"},{"w":"mirror","c":["mir","ror"],"cat":"Home","h":"Shiny glass that reflects your smiling face"},{"w":"carpet","c":["car","pet"],"cat":"Home","h":"Soft woven floor covering warm under bare feet"},{"w":"closet","c":["clos","et"],"cat":"Home","h":"A small room or cupboard for hanging clothes"},{"w":"drawer","c":["draw","er"],"cat":"Home","h":"A sliding box inside a desk or dresser"},{"w":"kettle","c":["ket","tle"],"cat":"Home","h":"A pot with a spout that whistles when water boils"},{"w":"teapot","c":["tea","pot"],"cat":"Home","h":"A cozy pot used for steeping and pouring warm tea"},{"w":"basket","c":["bas","ket"],"cat":"Home","h":"A woven container with handles for carrying things"},{"w":"bucket","c":["buck","et"],"cat":"Home","h":"A deep pail with a handle for water or sand"},{"w":"ladder","c":["lad","der"],"cat":"Home","h":"Steps between two rails used to climb up high"},{"w":"hammer","c":["ham","mer"],"cat":"Home","h":"A heavy-headed tool for tapping nails into wood"},{"w":"needle","c":["nee","dle"],"cat":"Home","h":"A tiny thin sewing pin with an eye for thread"},{"w":"button","c":["but","ton"],"cat":"Home","h":"A small round fastener on shirts and coats"},{"w":"zipper","c":["zip","per"],"cat":"Home","h":"Interlocking metal teeth that zip jackets shut"},{"w":"candle","c":["can","dle"],"cat":"Home","h":"Wax stick with a wick that glows on birthday cakes"},{"w":"mother","c":["moth","er"],"cat":"Family","h":"A loving mom who cares for and guides you"},{"w":"father","c":["fath","er"],"cat":"Family","h":"A loving dad who cares for and guides you"},{"w":"sister","c":["sis","ter"],"cat":"Family","h":"A girl who shares the same parents as you"},{"w":"cousin","c":["cous","in"],"cat":"Family","h":"Your aunt and uncle's child"},{"w":"family","c":["fam","i","ly"],"cat":"Family","h":"The people who love, support, and live with you"},{"w":"friend","c":["fr","iend"],"cat":"Family","h":"Someone you love playing, laughing, and sharing with"},{"w":"finger","c":["fin","ger"],"cat":"Body","h":"One of five movable digits on your hand"},{"w":"tongue","c":["t","ongue"],"cat":"Body","h":"Helps you taste yummy flavors and form words"},{"w":"throat","c":["thr","oat"],"cat":"Body","h":"The passage inside your neck when you swallow"},{"w":"muscle","c":["mus","cle"],"cat":"Body","h":"Strong stretchy fibers that help your body move"},{"w":"yellow","c":["yel","low"],"cat":"Colors","h":"The bright cheerful color of sunshine and lemons"},{"w":"purple","c":["pur","ple"],"cat":"Colors","h":"A royal mix of red and blue like ripe plums"},{"w":"silver","c":["sil","ver"],"cat":"Colors","h":"A shiny moonlight gray color like a spoon"},{"w":"violet","c":["vi","o","let"],"cat":"Colors","h":"A soft blue-purple shade like spring blossoms"},{"w":"indigo","c":["in","di","go"],"cat":"Colors","h":"A deep twilight blue-violet color"},{"w":"eleven","c":["e","lev","en"],"cat":"Numbers","h":"One more than ten"},{"w":"twelve","c":["tw","elve"],"cat":"Numbers","h":"A dozen, or the numbers on a clock face"},{"w":"twenty","c":["twen","ty"],"cat":"Numbers","h":"Two groups of ten counted together"},{"w":"pencil","c":["pen","cil"],"cat":"School","h":"Wood and graphite stick for writing and sketching"},{"w":"eraser","c":["e","ras","er"],"cat":"School","h":"Soft rubber block that rubs away pencil marks"},{"w":"crayon","c":["cray","on"],"cat":"School","h":"Colorful wax stick for coloring big pictures"},{"w":"school","c":["sch","ool"],"cat":"School","h":"A joyful place where children learn and play"},{"w":"lesson","c":["les","son"],"cat":"School","h":"A fun topic explored with a teacher or parent"},{"w":"puzzle","c":["puz","zle"],"cat":"Toys","h":"Interlocking pieces you fit together into a picture"},{"w":"marble","c":["mar","ble"],"cat":"Toys","h":"A smooth swirling glass sphere for rolling games"},{"w":"puppet","c":["pup","pet"],"cat":"Toys","h":"A character worn on your hand to tell stories"},{"w":"rocket","c":["rock","et"],"cat":"Travel","h":"A space ship blasting off toward the stars"},{"w":"helmet","c":["hel","met"],"cat":"Travel","h":"A hard protective hat worn when riding a bike"},{"w":"bridge","c":["br","idge"],"cat":"Travel","h":"A path built over water or a valley to cross"},{"w":"harbor","c":["har","bor"],"cat":"Travel","h":"Safe sheltered water where boats dock"},{"w":"jacket","c":["jack","et"],"cat":"Clothes","h":"A light cozy coat worn on breezy days"},{"w":"pocket","c":["pock","et"],"cat":"Clothes","h":"A small sewn pouch in pants or coats for treasures"},{"w":"mitten","c":["mit","ten"],"cat":"Clothes","h":"A warm winter hand-cover with one space for the thumb"},{"w":"sandal","c":["san","dal"],"cat":"Clothes","h":"An open airy summer shoe with straps"},{"w":"ribbon","c":["rib","bon"],"cat":"Clothes","h":"A silky colorful strip tied into a neat bow"},{"w":"gentle","c":["gen","tle"],"cat":"Feelings","h":"Soft, careful, and tender with hands and voice"},{"w":"joyful","c":["joy","ful"],"cat":"Feelings","h":"Bubbling over with happiness and smiles"},{"w":"sleepy","c":["sleep","y"],"cat":"Feelings","h":"Ready to yawn, cuddle up, and drift to dreamland"},{"w":"clever","c":["clev","er"],"cat":"Feelings","h":"Quick to learn, solve puzzles, and spot patterns"},{"w":"honest","c":["hon","est"],"cat":"Feelings","h":"Truthful, trustworthy, and sincere"},{"w":"listen","c":["lis","ten"],"cat":"Actions","h":"Pay close attention with your ears and heart"},{"w":"giggle","c":["gig","gle"],"cat":"Actions","h":"Laugh with bubbly, ticklish little chuckles"},{"w":"splash","c":["spl","ash"],"cat":"Actions","h":"Kick or drop into water so droplets fly"},{"w":"bounce","c":["b","ounce"],"cat":"Actions","h":"Spring back up like a rubber ball or kangaroo"},{"w":"tickle","c":["tick","le"],"cat":"Actions","h":"Lightly touch to make someone squirm and laugh"}],"4":[{"w":"dolphin","c":["dol","phin"],"cat":"Animals","h":"A smart, friendly ocean swimmer that clicks and leaps"},{"w":"penguin","c":["pen","guin"],"cat":"Animals","h":"A tuxedo-colored bird that waddles on ice and swims fast"},{"w":"giraffe","c":["gi","raffe"],"cat":"Animals","h":"The tallest land animal with a very long spotted neck"},{"w":"cheetah","c":["chee","tah"],"cat":"Animals","h":"The fastest running big cat on the grassy savanna"},{"w":"leopard","c":["leop","ard"],"cat":"Animals","h":"A spotted big cat that climbs trees effortlessly"},{"w":"gorilla","c":["go","ril","la"],"cat":"Animals","h":"A strong, gentle great ape of misty forests"},{"w":"buffalo","c":["buf","fa","lo"],"cat":"Animals","h":"A heavy wild ox with curved horns"},{"w":"hamster","c":["ham","ster"],"cat":"Animals","h":"A tiny furry pet that stuffs seeds in its cheeks"},{"w":"raccoon","c":["rac","coon"],"cat":"Animals","h":"A clever masked woodland animal with a ringed tail"},{"w":"opossum","c":["o","pos","sum"],"cat":"Animals","h":"A nocturnal furry animal that hangs by its tail"},{"w":"peacock","c":["pea","cock"],"cat":"Animals","h":"A proud bird with a huge fan of shimmering blue-green feathers"},{"w":"pelican","c":["pel","i","can"],"cat":"Animals","h":"A coastal bird with a giant pouch under its beak"},{"w":"ostrich","c":["os","trich"],"cat":"Animals","h":"The largest bird in the world that runs super fast"},{"w":"sparrow","c":["spar","row"],"cat":"Animals","h":"A cheerful little brown songbird hopping in gardens"},{"w":"swallow","c":["swal","low"],"cat":"Animals","h":"A sleek forked-tail bird that swoops gracefully"},{"w":"bluejay","c":["blue","jay"],"cat":"Animals","h":"A bright blue crested bird with a loud call"},{"w":"ladybug","c":["la","dy","bug"],"cat":"Animals","h":"A tiny round red beetle with black polka dots"},{"w":"firefly","c":["fire","fly"],"cat":"Animals","h":"A summer beetle whose tummy glows like a lantern"},{"w":"cricket","c":["crick","et"],"cat":"Animals","h":"A jumping insect that chirps lullabies at night"},{"w":"termite","c":["ter","mite"],"cat":"Animals","h":"A tiny wood-munching insect living in colonies"},{"w":"octopus","c":["oc","to","pus"],"cat":"Animals","h":"A clever sea creature with eight suction-cup arms"},{"w":"lobster","c":["lob","ster"],"cat":"Animals","h":"A red ocean crustacean with two big front claws"},{"w":"narwhal","c":["nar","whal"],"cat":"Animals","h":"An Arctic whale with a long spiral unicorn tusk"},{"w":"manatee","c":["man","a","tee"],"cat":"Animals","h":"A gentle, slow-swimming sea cow in warm waters"},{"w":"rainbow","c":["rain","bow"],"cat":"Nature","h":"Seven colorful arcs in the sky after sun meets rain"},{"w":"sunbeam","c":["sun","beam"],"cat":"Nature","h":"A warm golden ray of sunlight streaming down"},{"w":"sunrise","c":["sun","rise"],"cat":"Nature","h":"Morning moment when the sun peeks over the horizon"},{"w":"thunder","c":["thun","der"],"cat":"Nature","h":"The deep rumbling boom heard after lightning flashes"},{"w":"tornado","c":["tor","na","do"],"cat":"Nature","h":"A fast spinning funnel of wind touching the ground"},{"w":"volcano","c":["vol","ca","no"],"cat":"Nature","h":"A mountain that can spout hot lava and ash"},{"w":"glacier","c":["gla","cier"],"cat":"Nature","h":"A giant slow-moving river of ancient blue ice"},{"w":"iceberg","c":["ice","berg"],"cat":"Nature","h":"A huge floating mountain of ice in cold seas"},{"w":"savanna","c":["sa","van","na"],"cat":"Nature","h":"Wide golden grasslands where zebras and lions roam"},{"w":"wetland","c":["wet","land"],"cat":"Nature","h":"Marshy water-rich home for frogs, reeds, and ducks"},{"w":"blossom","c":["blos","som"],"cat":"Nature","h":"A delicate flower blooming on spring fruit trees"},{"w":"sapling","c":["sap","ling"],"cat":"Nature","h":"A young slender baby tree growing tall"},{"w":"pumpkin","c":["pump","kin"],"cat":"Food","h":"A big round orange squash carved in autumn"},{"w":"apricot","c":["a","pri","cot"],"cat":"Food","h":"A small velvety golden-orange stone fruit"},{"w":"avocado","c":["av","o","ca","do"],"cat":"Food","h":"A creamy green fruit with a big round seed inside"},{"w":"coconut","c":["co","co","nut"],"cat":"Food","h":"A hard brown tropical shell with sweet white flesh"},{"w":"spinach","c":["spin","ach"],"cat":"Food","h":"Dark leafy greens that make muscles strong"},{"w":"lettuce","c":["let","tuce"],"cat":"Food","h":"Crisp green leaves layered in sandwiches and salads"},{"w":"cabbage","c":["cab","bage"],"cat":"Food","h":"A round tightly packed ball of crisp green leaves"},{"w":"parsley","c":["pars","ley"],"cat":"Food","h":"Curly bright green herb sprinkled on warm dishes"},{"w":"oatmeal","c":["oat","meal"],"cat":"Food","h":"Warm cozy breakfast porridge topped with berries"},{"w":"pancake","c":["pan","cake"],"cat":"Food","h":"Fluffy round griddle cake drizzled with maple syrup"},{"w":"popcorn","c":["pop","corn"],"cat":"Food","h":"Fluffy white kernels that pop when heated"},{"w":"pretzel","c":["pret","zel"],"cat":"Food","h":"A twisted baked knot sprinkled with coarse salt"},{"w":"biscuit","c":["bis","cuit"],"cat":"Food","h":"A warm flaky baked bread roll or crunchy cookie"},{"w":"brownie","c":["brown","ie"],"cat":"Food","h":"A rich, chewy square of baked chocolate cake"},{"w":"cupcake","c":["cup","cake"],"cat":"Food","h":"A mini frosted cake baked in a paper cup"},{"w":"pudding","c":["pud","ding"],"cat":"Food","h":"A smooth, sweet, creamy spoon dessert"},{"w":"custard","c":["cus","tard"],"cat":"Food","h":"Silky vanilla sauce poured over warm fruit"},{"w":"vanilla","c":["va","nil","la"],"cat":"Food","h":"Sweet fragrant flavor from tropical orchid pods"},{"w":"saffron","c":["saf","fron"],"cat":"Food","h":"Precious golden-orange spice threads"},{"w":"mustard","c":["mus","tard"],"cat":"Food","h":"Tangy yellow sauce spread on sandwiches"},{"w":"ketchup","c":["ketch","up"],"cat":"Food","h":"Sweet and tangy red tomato dipping sauce"},{"w":"kitchen","c":["kitch","en"],"cat":"Home","h":"The cozy room where meals are cooked and shared"},{"w":"bedroom","c":["bed","room"],"cat":"Home","h":"The peaceful room where you sleep and dream"},{"w":"hallway","c":["hall","way"],"cat":"Home","h":"A long passage connecting rooms in a house"},{"w":"balcony","c":["bal","co","ny"],"cat":"Home","h":"An outdoor platform jutting out from an upstairs wall"},{"w":"chimney","c":["chim","ney"],"cat":"Home","h":"A tall brick pipe letting fireplace smoke escape"},{"w":"ceiling","c":["ceil","ing"],"cat":"Home","h":"The overhead top surface of a room"},{"w":"curtain","c":["cur","tain"],"cat":"Home","h":"Fabric hanging beside windows to block bright light"},{"w":"blanket","c":["blan","ket"],"cat":"Home","h":"A soft warm cover keeping you snug in bed"},{"w":"cushion","c":["cush","ion"],"cat":"Home","h":"A soft plump pillow on a sofa or chair"},{"w":"lantern","c":["lan","tern"],"cat":"Home","h":"A portable lamp with a handle for glowing light"},{"w":"doorway","c":["door","way"],"cat":"Home","h":"The open frame you walk through into a room"},{"w":"mailbox","c":["mail","box"],"cat":"Home","h":"A box outside where letters and cards arrive"},{"w":"bathtub","c":["bath","tub"],"cat":"Home","h":"A deep tub filled with warm bubbles for washing"},{"w":"toaster","c":["toast","er"],"cat":"Home","h":"Kitchen appliance that browns slices of bread"},{"w":"blender","c":["blend","er"],"cat":"Home","h":"Whirring pitcher that mixes fruit into smoothies"},{"w":"brother","c":["broth","er"],"cat":"Family","h":"A boy who shares the same parents as you"},{"w":"grandma","c":["grand","ma"],"cat":"Family","h":"Your mother or father's loving mom"},{"w":"grandpa","c":["grand","pa"],"cat":"Family","h":"Your mother or father's loving dad"},{"w":"parents","c":["par","ents"],"cat":"Family","h":"Your mom and dad who love and guide you"},{"w":"partner","c":["part","ner"],"cat":"Family","h":"A teammate who works and plays alongside you"},{"w":"eyebrow","c":["eye","brow"],"cat":"Body","h":"The arch of tiny hairs above each eye"},{"w":"eyelash","c":["eye","lash"],"cat":"Body","h":"Tiny protective hairs framing your eyelids"},{"w":"nostril","c":["nos","tril"],"cat":"Body","h":"One of two openings in your nose for breathing"},{"w":"knuckle","c":["knuck","le"],"cat":"Body","h":"The bendy joint on your fingers"},{"w":"stomach","c":["stom","ach"],"cat":"Body","h":"Where yummy food goes inside your tummy"},{"w":"emerald","c":["em","er","ald"],"cat":"Colors","h":"A rich jewel green like lush forest moss"},{"w":"magenta","c":["ma","gen","ta"],"cat":"Colors","h":"A bright joyful pinkish-purple shade"},{"w":"crimson","c":["crim","son"],"cat":"Colors","h":"A deep rich berry-red color"},{"w":"celadon","c":["cel","a","don"],"cat":"Colors","h":"A soft, restful pale gray-green shade"},{"w":"hundred","c":["hun","dred"],"cat":"Numbers","h":"Ten groups of ten counted all together"},{"w":"fifteen","c":["fif","teen"],"cat":"Numbers","h":"Ten plus five"},{"w":"sixteen","c":["six","teen"],"cat":"Numbers","h":"Ten plus six"},{"w":"bicycle","c":["bi","cy","cle"],"cat":"Travel","h":"A two-wheeled ride powered by your pedals"},{"w":"scooter","c":["scoot","er"],"cat":"Travel","h":"A standing board on wheels with a handlebar"},{"w":"tractor","c":["trac","tor"],"cat":"Travel","h":"A big farm vehicle with huge bumpy tires"},{"w":"trolley","c":["trol","ley"],"cat":"Travel","h":"A cheerful streetcar riding on city rails"},{"w":"airport","c":["air","port"],"cat":"Travel","h":"Busy place where airplanes take off and land"},{"w":"station","c":["sta","tion"],"cat":"Travel","h":"Platform stop where trains pause for passengers"},{"w":"compass","c":["com","pass"],"cat":"Travel","h":"A magnetic needle tool pointing North"},{"w":"journey","c":["jour","ney"],"cat":"Travel","h":"An exciting trip from one place to another"},{"w":"sweater","c":["sweat","er"],"cat":"Clothes","h":"A cozy knitted top worn in chilly weather"},{"w":"pajamas","c":["pa","ja","mas"],"cat":"Clothes","h":"Soft comfy clothes worn for sleeping"},{"w":"slipper","c":["slip","per"],"cat":"Clothes","h":"Soft indoor shoe for warm cozy toes"},{"w":"necktie","c":["neck","tie"],"cat":"Clothes","h":"A smart fabric strip knotted under a collar"},{"w":"library","c":["li","brar","y"],"cat":"School","h":"A quiet treasure house filled with books to borrow"},{"w":"teacher","c":["teach","er"],"cat":"School","h":"A kind guide who helps children learn and grow"},{"w":"student","c":["stu","dent"],"cat":"School","h":"A curious learner exploring new ideas"},{"w":"science","c":["sci","ence"],"cat":"School","h":"Exploring how nature, stars, and machines work"},{"w":"history","c":["his","to","ry"],"cat":"School","h":"True stories of people and places from long ago"},{"w":"drawing","c":["draw","ing"],"cat":"School","h":"A picture sketched with pencils, pens, or crayons"},{"w":"origami","c":["o","ri","ga","mi"],"cat":"Toys","h":"Japanese art of folding paper into animals"},{"w":"balloon","c":["bal","loon"],"cat":"Toys","h":"A colorful air-filled rubber sphere floating up"},{"w":"whistle","c":["whis","tle"],"cat":"Toys","h":"A small pipe that makes a high clear tweet"},{"w":"trumpet","c":["trum","pet"],"cat":"Music","h":"A shiny brass horn played by buzzing lips"},{"w":"ukulele","c":["u","ku","le","le"],"cat":"Music","h":"A cheerful small four-stringed Hawaiian guitar"},{"w":"harmony","c":["har","mo","ny"],"cat":"Music","h":"Musical notes sounding sweet together"},{"w":"morning","c":["morn","ing"],"cat":"Nature","h":"The fresh early part of the day when you wake up"},{"w":"evening","c":["eve","ning"],"cat":"Nature","h":"The calm end of the day as stars appear"},{"w":"curious","c":["cu","ri","ous"],"cat":"Feelings","h":"Eager to ask questions, explore, and discover"},{"w":"excited","c":["ex","cit","ed"],"cat":"Feelings","h":"Full of happy energy waiting for something fun"},{"w":"helpful","c":["help","ful"],"cat":"Feelings","h":"Ready to lend a hand to family and friends"},{"w":"patient","c":["pa","tient"],"cat":"Feelings","h":"Waiting calmly without getting frustrated"},{"w":"whisper","c":["whis","per"],"cat":"Actions","h":"Speak very softly using just your breath"}],"5":[{"w":"elephant","c":["el","e","phant"],"cat":"Animals","h":"The largest land animal with a long trunk and big ears"},{"w":"dinosaur","c":["di","no","saur"],"cat":"Animals","h":"A giant prehistoric reptile that roamed Earth long ago"},{"w":"kangaroo","c":["kan","ga","roo"],"cat":"Animals","h":"An Australian hopper carrying its joey in a pouch"},{"w":"flamingo","c":["fla","min","go"],"cat":"Animals","h":"A tall pink wading bird that stands on one leg"},{"w":"hedgehog","c":["hedge","hog"],"cat":"Animals","h":"A tiny prickly garden animal that curls into a ball"},{"w":"squirrel","c":["squir","rel"],"cat":"Animals","h":"A bushy-tailed tree climber gathering acorns"},{"w":"chipmunk","c":["chip","munk"],"cat":"Animals","h":"A tiny striped ground squirrel with puffy cheeks"},{"w":"platypus","c":["plat","y","pus"],"cat":"Animals","h":"An unusual duck-billed swimmer with a beaver tail"},{"w":"anteater","c":["ant","eat","er"],"cat":"Animals","h":"A long-snouted animal with a sticky tongue for ants"},{"w":"reindeer","c":["rein","deer"],"cat":"Animals","h":"A northern deer with wide antlers living in snowy lands"},{"w":"tortoise","c":["tor","toise"],"cat":"Animals","h":"A gentle land turtle with thick sturdy legs"},{"w":"seahorse","c":["sea","horse"],"cat":"Animals","h":"A tiny upright ocean fish with a curled tail"},{"w":"starfish","c":["star","fish"],"cat":"Animals","h":"A five-armed ocean creature resting on rocks"},{"w":"stingray","c":["sting","ray"],"cat":"Animals","h":"A flat diamond-shaped fish gliding over ocean sand"},{"w":"blowfish","c":["blow","fish"],"cat":"Animals","h":"An ocean fish that puffs up like a spiky balloon"},{"w":"goldfish","c":["gold","fish"],"cat":"Animals","h":"A bright orange little pet fish swimming in a bowl"},{"w":"bluebird","c":["blue","bird"],"cat":"Animals","h":"A cheerful sky-blue songbird of spring"},{"w":"cardinal","c":["car","di","nal"],"cat":"Animals","h":"A bright red woodland bird with a pointed crest"},{"w":"pheasant","c":["pheas","ant"],"cat":"Animals","h":"A colorful long-tailed bird walking through meadows"},{"w":"parakeet","c":["par","a","keet"],"cat":"Animals","h":"A small bright green or blue chatty pet parrot"},{"w":"cockatoo","c":["cock","a","too"],"cat":"Animals","h":"A white parrot with a fancy feathery crest"},{"w":"mosquito","c":["mos","qui","to"],"cat":"Animals","h":"A tiny buzzing summer bug with long thin legs"},{"w":"scorpion","c":["scor","pi","on"],"cat":"Animals","h":"A desert arachnid with pincers and a curved tail"},{"w":"sunlight","c":["sun","light"],"cat":"Nature","h":"Warm bright rays shining down from our daytime star"},{"w":"moonbeam","c":["moon","beam"],"cat":"Nature","h":"A silvery streak of light shining from the night moon"},{"w":"twilight","c":["twi","light"],"cat":"Nature","h":"Soft glowing sky right after sunset or before dawn"},{"w":"daybreak","c":["day","break"],"cat":"Nature","h":"The very first light of morning waking the sky"},{"w":"midnight","c":["mid","night"],"cat":"Nature","h":"Twelve o'clock in the middle of the quiet night"},{"w":"mountain","c":["moun","tain"],"cat":"Nature","h":"A towering rocky peak rising high into the clouds"},{"w":"hillside","c":["hill","side"],"cat":"Nature","h":"The sloping grassy side of a hill"},{"w":"woodland","c":["wood","land"],"cat":"Nature","h":"Peaceful land covered with trees and forest trails"},{"w":"seashore","c":["sea","shore"],"cat":"Nature","h":"Where sandy land meets splashing ocean waves"},{"w":"raindrop","c":["rain","drop"],"cat":"Nature","h":"A single glistening drop of falling rain"},{"w":"snowball","c":["snow","ball"],"cat":"Nature","h":"Soft winter snow packed round in mittened hands"},{"w":"sunshine","c":["sun","shine"],"cat":"Nature","h":"Bright warm weather when the sun fills the sky"},{"w":"wildfire","c":["wild","fire"],"cat":"Nature","h":"A fast-spreading fire in dry brush or forest"},{"w":"downpour","c":["down","pour"],"cat":"Nature","h":"A sudden heavy rush of pouring rain"},{"w":"seashell","c":["sea","shell"],"cat":"Nature","h":"A pretty curved shell washed onto the beach"},{"w":"pinecone","c":["pine","cone"],"cat":"Nature","h":"A woody seed cone fallen from a pine tree"},{"w":"mushroom","c":["mush","room"],"cat":"Nature","h":"An umbrella-shaped fungus popping up in damp woods"},{"w":"marigold","c":["mar","i","gold"],"cat":"Nature","h":"A bright golden-orange garden flower"},{"w":"bluebell","c":["blue","bell"],"cat":"Nature","h":"A nodding bell-shaped blue woodland flower"},{"w":"daffodil","c":["daf","fo","dil"],"cat":"Nature","h":"A cheerful yellow trumpet flower of early spring"},{"w":"lavender","c":["lav","en","der"],"cat":"Nature","h":"Fragrant purple flower spikes with a calming scent"},{"w":"rosemary","c":["rose","ma","ry"],"cat":"Nature","h":"A pine-scented green herb with tiny blue blooms"},{"w":"broccoli","c":["broc","co","li"],"cat":"Food","h":"Green veggie florets shaped like tiny trees"},{"w":"zucchini","c":["zuc","chi","ni"],"cat":"Food","h":"A smooth green summer squash sliced and cooked"},{"w":"cucumber","c":["cu","cum","ber"],"cat":"Food","h":"A cool, crisp green salad veggie"},{"w":"eggplant","c":["egg","plant"],"cat":"Food","h":"A glossy purple garden veggie"},{"w":"scallion","c":["scal","lion"],"cat":"Food","h":"A mild green onion with long hollow stalks"},{"w":"honeydew","c":["hon","ey","dew"],"cat":"Food","h":"A pale green melon with sweet juicy flesh"},{"w":"plantain","c":["plan","tain"],"cat":"Food","h":"A starchy cooking banana sliced and toasted"},{"w":"hazelnut","c":["ha","zel","nut"],"cat":"Food","h":"A sweet round woodland nut loved by squirrels"},{"w":"chestnut","c":["chest","nut"],"cat":"Food","h":"A glossy brown nut roasted warm in autumn"},{"w":"sandwich","c":["sand","wich"],"cat":"Food","h":"Tasty fillings tucked between two slices of bread"},{"w":"pancakes","c":["pan","cakes"],"cat":"Food","h":"A stack of fluffy breakfast cakes with fruit"},{"w":"porridge","c":["por","ridge"],"cat":"Food","h":"Warm creamy bowl of oats simmered in milk"},{"w":"cinnamon","c":["cin","na","mon"],"cat":"Food","h":"A warm sweet-smelling spice curled in bark sticks"},{"w":"cardamom","c":["car","da","mom"],"cat":"Food","h":"A fragrant green pod spice used in sweet buns"},{"w":"turmeric","c":["tur","mer","ic"],"cat":"Food","h":"A bright golden-yellow root spice"},{"w":"tamarind","c":["tam","a","rind"],"cat":"Food","h":"A sweet-and-tangy brown pod fruit"},{"w":"smoothie","c":["smooth","ie"],"cat":"Food","h":"Chilled fruit and yogurt blended creamy"},{"w":"lemonade","c":["lem","on","ade"],"cat":"Food","h":"Refreshing sweet-tart drink made from fresh lemons"},{"w":"macaroni","c":["mac","a","ro","ni"],"cat":"Food","h":"Curved elbow-shaped pasta tubes"},{"w":"tortilla","c":["tor","til","la"],"cat":"Food","h":"A soft round flatbread folded around fillings"},{"w":"baguette","c":["ba","guette"],"cat":"Food","h":"A long crusty French loaf of bread"},{"w":"meringue","c":["me","ringue"],"cat":"Food","h":"Light airy whipped sweet cloud cookies"},{"w":"armchair","c":["arm","chair"],"cat":"Home","h":"A wide comfy chair with padded rests for your arms"},{"w":"bookcase","c":["book","case"],"cat":"Home","h":"Tall wooden shelves holding rows of storybooks"},{"w":"doorknob","c":["door","knob"],"cat":"Home","h":"Round handle you turn to open a door"},{"w":"stairway","c":["stair","way"],"cat":"Home","h":"A flight of steps leading upstairs or downstairs"},{"w":"driveway","c":["drive","way"],"cat":"Home","h":"A short path connecting the road to a house"},{"w":"backyard","c":["back","yard"],"cat":"Home","h":"The grassy outdoor play area behind a home"},{"w":"playroom","c":["play","room"],"cat":"Home","h":"A cheerful room full of toys, books, and games"},{"w":"bathroom","c":["bath","room"],"cat":"Home","h":"The room with a sink, mirror, and bathtub"},{"w":"washroom","c":["wash","room"],"cat":"Home","h":"A clean room for washing hands and face"},{"w":"wardrobe","c":["war","drobe"],"cat":"Home","h":"A tall freestanding closet for hanging outfits"},{"w":"mattress","c":["mat","tress"],"cat":"Home","h":"The thick cushioned pad on top of a bed"},{"w":"umbrella","c":["um","brel","la"],"cat":"Home","h":"A folding canopy on a handle keeping rain off"},{"w":"calendar","c":["cal","en","dar"],"cat":"Home","h":"A chart showing months, weeks, and special days"},{"w":"envelope","c":["en","ve","lope"],"cat":"Home","h":"A folded paper pocket for mailing letters"},{"w":"scissors","c":["scis","sors"],"cat":"Home","h":"Two blades joined together for snipping paper"},{"w":"daughter","c":["daugh","ter"],"cat":"Family","h":"A girl child loved by her parents"},{"w":"relative","c":["rel","a","tive"],"cat":"Family","h":"A member of your extended family"},{"w":"neighbor","c":["neigh","bor"],"cat":"Family","h":"A friendly person living in the house next door"},{"w":"grownups","c":["grown","ups"],"cat":"Family","h":"Adults who care for and teach children"},{"w":"children","c":["chil","dren"],"cat":"Family","h":"Kids playing, imagining, and learning together"},{"w":"forehead","c":["fore","head"],"cat":"Body","h":"The smooth part of your face above your eyebrows"},{"w":"shoulder","c":["shoul","der"],"cat":"Body","h":"The joint connecting your arm to your upper body"},{"w":"backbone","c":["back","bone"],"cat":"Body","h":"The flexible column of bones down your back"},{"w":"skeleton","c":["skel","e","ton"],"cat":"Body","h":"All the strong bones supporting your body inside"},{"w":"charcoal","c":["char","coal"],"cat":"Colors","h":"A deep soft dark gray color like drawing sticks"},{"w":"burgundy","c":["bur","gun","dy"],"cat":"Colors","h":"A rich dark reddish-purple shade"},{"w":"amethyst","c":["am","e","thyst"],"cat":"Colors","h":"A gentle sparkling violet crystal color"},{"w":"sapphire","c":["sap","phire"],"cat":"Colors","h":"A deep calm ocean-blue gemstone color"},{"w":"cinnabar","c":["cin","na","bar"],"cat":"Colors","h":"A warm earthy brick-red shade"},{"w":"thirteen","c":["thir","teen"],"cat":"Numbers","h":"Ten plus three"},{"w":"fourteen","c":["four","teen"],"cat":"Numbers","h":"Ten plus four"},{"w":"eighteen","c":["eigh","teen"],"cat":"Numbers","h":"Ten plus eight"},{"w":"nineteen","c":["nine","teen"],"cat":"Numbers","h":"Ten plus nine"},{"w":"thousand","c":["thou","sand"],"cat":"Numbers","h":"Ten groups of one hundred"},{"w":"airplane","c":["air","plane"],"cat":"Travel","h":"A winged aircraft soaring through the sky"},{"w":"sailboat","c":["sail","boat"],"cat":"Travel","h":"A boat pushed across water by wind in its sails"},{"w":"lifeboat","c":["life","boat"],"cat":"Travel","h":"A sturdy rescue boat carried on big ships"},{"w":"sidewalk","c":["side","walk"],"cat":"Travel","h":"A safe paved path beside the street for walkers"},{"w":"backpack","c":["back","pack"],"cat":"School","h":"A bag with two shoulder straps for books and snacks"},{"w":"notebook","c":["note","book"],"cat":"School","h":"A bound pad of paper for stories and sketches"},{"w":"textbook","c":["text","book"],"cat":"School","h":"A school book filled with lessons and pictures"},{"w":"alphabet","c":["al","pha","bet"],"cat":"School","h":"All twenty-six letters from A to Z"},{"w":"language","c":["lan","guage"],"cat":"School","h":"Words and sounds people use to share ideas"},{"w":"question","c":["ques","tion"],"cat":"School","h":"Something you ask when you want to learn more"},{"w":"painting","c":["paint","ing"],"cat":"School","h":"Colorful artwork created with brushes"},{"w":"sculptor","c":["sculp","tor"],"cat":"School","h":"An artist who shapes clay, wood, or stone"},{"w":"pinwheel","c":["pin","wheel"],"cat":"Toys","h":"A paper wheel on a stick that spins in the breeze"},{"w":"checkers","c":["check","ers"],"cat":"Toys","h":"A board game played with round red and black discs"},{"w":"dominoes","c":["dom","i","noes"],"cat":"Toys","h":"Rectangular tiles with dots matched end to end"},{"w":"keyboard","c":["key","board"],"cat":"Music","h":"Black and white musical keys you press to play notes"},{"w":"clarinet","c":["clar","i","net"],"cat":"Music","h":"A smooth woodwind instrument with a warm tone"},{"w":"mandolin","c":["man","do","lin"],"cat":"Music","h":"A small pear-shaped stringed instrument"},{"w":"drumbeat","c":["drum","beat"],"cat":"Music","h":"The steady rhythmic pulse played on a drum"}]};
 
-const STORAGE_KEY = 'bellowords_freeform_v1';
+const STORAGE_KEY = 'bellowords_freeform_v2';
 let state = {
   level: 1,
   theme: 'night',
@@ -741,57 +748,100 @@ function saveState() {
   } catch (e) {}
 }
 
-// Web Audio Chimes
+// =========================================================================
+// 8-BIT CHIPTUNE SYNTHESIZER & SQUEAKY MINION FORMANT VOICE ENGINE (Web Audio)
+// =========================================================================
 let audioCtx = null;
 function ensureAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+    if (!AC) return null;
     if (!audioCtx) audioCtx = new AC();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-  } catch (e) {}
+    return audioCtx;
+  } catch (e) { return null; }
 }
 
-function playTone(freq, duration = 0.14, type = 'sine', vol = 0.15) {
-  try {
-    ensureAudio();
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {}
+// Classic 8-Bit Square/Pulse Chiptune Note Player
+function play8BitNote(freq, startTime, duration, type = 'square', vol = 0.09, slideTo = null) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  if (slideTo) {
+    osc.frequency.exponentialRampToValueAtTime(slideTo, startTime + duration);
+  }
+  gain.gain.setValueAtTime(0.001, startTime);
+  gain.gain.linearRampToValueAtTime(vol, startTime + 0.012);
+  gain.gain.setValueAtTime(vol * 0.85, startTime + duration * 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.01);
 }
 
-function sfxPop() { playTone(540, 0.11, 'triangle', 0.16); }
-function sfxSoftBump() { playTone(210, 0.15, 'sine', 0.11); }
+// 8-Bit Pebble Tap Sound (Cheerful rising coin-pop)
+function sfxPop() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  play8BitNote(587.33, t, 0.055, 'square', 0.08);         // D5
+  play8BitNote(880.00, t + 0.05, 0.09, 'square', 0.08);   // A5
+}
+
+// 8-Bit Gentle Boing (Non-punitive wrong tap)
+function sfxSoftBump() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  play8BitNote(293.66, t, 0.09, 'triangle', 0.12, 196.00);
+  play8BitNote(220.00, t + 0.09, 0.11, 'triangle', 0.10, 174.61);
+}
+
+// 8-Bit Level-Up Fanfare Arpeggio
 function sfxSuccess() {
-  playTone(523.25, 0.12, 'triangle', 0.16);
-  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.16), 95);
-  setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.18), 190);
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50]; // C5 E5 G5 C6 G5 C6
+  const times = [0, 0.08, 0.16, 0.24, 0.36, 0.45];
+  const durs  = [0.07, 0.07, 0.07, 0.10, 0.08, 0.22];
+  notes.forEach((n, i) => play8BitNote(n, t + times[i], durs[i], 'square', 0.09));
 }
 
-// Squeaky Voice Engine
-const PIP_CHEERS = ["Bello!", "Ta-da!", "Yippee!", "Bapple!", "Super!", "Woohoo!"];
-let preferredVoice = null;
-let snailTimers = [];
+// Squeaky 8-Bit Minion Gibberish Chirp (Plays alongside speech or when tapping Pip!)
+function playMinionSqueakChirp(syllables = 3) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  // High-pitched playful formant-like square/triangle pitch bends
+  const squeakPitches = [680, 820, 940, 760, 1020, 880];
+  for (let i = 0; i < syllables; i++) {
+    const base = squeakPitches[(i + Math.floor(Math.random() * 4)) % squeakPitches.length];
+    const start = t + i * 0.11;
+    play8BitNote(base, start, 0.085, 'triangle', 0.11, base * 1.28);
+  }
+}
 
-function clearSnailTimers() {
-  snailTimers.forEach(id => clearTimeout(id));
-  snailTimers = [];
+// Squeaky Speech Engine + Letter-by-Letter Spelling
+const PIP_CHEERS = ["Bello!", "Ta-da!", "Yippee!", "Bapple!", "Papaya!", "Woohoo!"];
+let preferredVoice = null;
+let speechTimers = [];
+
+function clearSpeechTimers() {
+  speechTimers.forEach(id => clearTimeout(id));
+  speechTimers = [];
 }
 
 function initVoices() {
   try {
     if (!('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
-    preferredVoice = voices.find(v => /en/i.test(v.lang) && /Samantha|Karen|Tessa|Victoria|Moira|Nicky/i.test(v.name))
+    // Prefer lively female/child-friendly voices on iPad/Mac/Chrome so high pitch sounds squeaky rather than robotic
+    preferredVoice = voices.find(v => /en/i.test(v.lang) && /Samantha|Karen|Tessa|Victoria|Moira|Nicky|Google UK English Female|Microsoft Aria/i.test(v.name))
                   || voices.find(v => /en/i.test(v.lang))
                   || null;
   } catch (e) {}
@@ -810,17 +860,19 @@ function animatePip(mode = 'talk', ms = 900) {
   setTimeout(() => el.classList.remove('pip-talking', 'pip-bouncing'), ms);
 }
 
-function pipSpeak(text, rate = 0.96, pitch = 1.72) {
+// Speak single utterance with squeaky pitch & lively cadence
+function pipSpeak(text, rate = 1.04, pitch = 1.92, withChirp = false) {
   try {
     ensureAudio();
-    clearSnailTimers();
+    clearSpeechTimers();
+    if (withChirp) playMinionSqueakChirp(2);
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(String(text));
     if (preferredVoice) utter.voice = preferredVoice;
-    utter.pitch = pitch;
+    utter.pitch = pitch; // High squeaky pitch
     utter.rate = rate;
-    utter.onstart = () => animatePip('talk', Math.max(700, String(text).length * 75));
+    utter.onstart = () => animatePip('talk', Math.max(650, String(text).length * 70));
     utter.onend = () => {
       const el = document.getElementById('pip-avatar');
       if (el) el.classList.remove('pip-talking');
@@ -829,33 +881,80 @@ function pipSpeak(text, rate = 0.96, pitch = 1.72) {
   } catch (e) {}
 }
 
+// Spell out each letter one by one with 8-bit pop + squeaky voice, then say the whole word!
+function spellWordLetterByLetter(wordStr, onLetterIndex = null) {
+  try {
+    ensureAudio();
+    clearSpeechTimers();
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+
+    const letters = wordStr.toLowerCase().split('');
+    animatePip('talk', letters.length * 540 + 850);
+
+    let delay = 0;
+    letters.forEach((ch, idx) => {
+      const id = setTimeout(() => {
+        // 8-bit melodic step per letter
+        const ctx = ensureAudio();
+        if (ctx) {
+          play8BitNote(520 + idx * 45, ctx.currentTime, 0.07, 'triangle', 0.09);
+        }
+        if (onLetterIndex) onLetterIndex(idx);
+
+        const u = new SpeechSynthesisUtterance(ch);
+        if (preferredVoice) u.voice = preferredVoice;
+        u.pitch = 1.96; // Extra squeaky for individual letters
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }, delay);
+      speechTimers.push(id);
+      delay += 520;
+    });
+
+    // Finally pronounce the whole blended word
+    const endId = setTimeout(() => {
+      if (onLetterIndex) onLetterIndex(-1);
+      const full = new SpeechSynthesisUtterance(wordStr);
+      if (preferredVoice) full.voice = preferredVoice;
+      full.pitch = 1.88;
+      full.rate = 0.96;
+      window.speechSynthesis.speak(full);
+    }, delay + 180);
+    speechTimers.push(endId);
+  } catch (e) {}
+}
+
+// Snail Chunks: reads each phonetic chunk, then spells letters, then says whole word
 function speakChunksSnail(wordObj) {
   try {
     ensureAudio();
-    clearSnailTimers();
+    clearSpeechTimers();
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    animatePip('talk', wordObj.c.length * 700 + 700);
+    animatePip('talk', wordObj.c.length * 680 + 700);
     let delay = 0;
-    wordObj.c.forEach((chunk) => {
+    wordObj.c.forEach((chunk, idx) => {
       const id = setTimeout(() => {
+        const ctx = ensureAudio();
+        if (ctx) play8BitNote(440 + idx * 80, ctx.currentTime, 0.08, 'square', 0.07);
         const u = new SpeechSynthesisUtterance(chunk);
         if (preferredVoice) u.voice = preferredVoice;
-        u.pitch = 1.78;
-        u.rate = 0.72;
+        u.pitch = 1.92;
+        u.rate = 0.78;
         window.speechSynthesis.speak(u);
       }, delay);
-      snailTimers.push(id);
-      delay += 680;
+      speechTimers.push(id);
+      delay += 660;
     });
     const endId = setTimeout(() => {
       const full = new SpeechSynthesisUtterance(wordObj.w);
       if (preferredVoice) full.voice = preferredVoice;
-      full.pitch = 1.72;
-      full.rate = 0.88;
+      full.pitch = 1.88;
+      full.rate = 0.94;
       window.speechSynthesis.speak(full);
     }, delay + 150);
-    snailTimers.push(endId);
+    speechTimers.push(endId);
   } catch (e) {}
 }
 
@@ -905,17 +1004,17 @@ function setupWordStage(step, autoSpeak = true) {
   clueEl.textContent = wordObj.h;
 
   if (step === 0) {
-    promptEl.textContent = `Bello! Tap each colorful pebble to hear "${formatText(wordObj.w)}"!`;
-    if (autoSpeak) speakChunksSnail(wordObj);
+    promptEl.textContent = `Bello! Tap each pebble or hit "Spell Letters" for "${formatText(wordObj.w)}"!`;
+    if (autoSpeak) spellWordLetterByLetter(wordObj.w);
   } else if (step === 1) {
     promptEl.textContent = `Read the first pebble, then tap "peek" to uncover the rest!`;
-    if (autoSpeak) pipSpeak(wordObj.c[0], 0.85, 1.75);
+    if (autoSpeak) pipSpeak(wordObj.c[0], 0.9, 1.92);
   } else if (step === 2) {
     promptEl.textContent = `Tap the floating letter pebbles to build "${formatText(wordObj.w)}"!`;
-    if (autoSpeak) pipSpeak(wordObj.w, 0.92, 1.72);
+    if (autoSpeak) spellWordLetterByLetter(wordObj.w);
   } else if (step === 3) {
-    promptEl.textContent = `Your turn! Spell the word from memory!`;
-    if (autoSpeak) pipSpeak(wordObj.h + ". " + wordObj.w, 0.92, 1.7);
+    promptEl.textContent = `Your turn! Spell "${formatText(wordObj.w)}" from memory!`;
+    if (autoSpeak) spellWordLetterByLetter(wordObj.w);
   }
 }
 
@@ -938,7 +1037,7 @@ function renderAll() {
   stageBody.innerHTML = '';
 
   if (state.step === 0) {
-    // Step 1: Freeform Chunk Pebbles
+    // Step 1: Freeform Chunk Pebbles (tapping a chunk spells its letters then says the chunk!)
     const row = document.createElement('div');
     row.className = 'chunk-pebbles';
     wordObj.c.forEach((chunk) => {
@@ -948,7 +1047,7 @@ function renderAll() {
       btn.textContent = formatText(chunk);
       btn.addEventListener('click', () => {
         sfxPop();
-        pipSpeak(chunk, 0.78, 1.8);
+        spellWordLetterByLetter(chunk);
       });
       row.appendChild(btn);
     });
@@ -980,7 +1079,7 @@ function renderAll() {
           state.curtainRevealed[idx] = true;
           renderAll();
         }
-        pipSpeak(chunk, 0.8, 1.78);
+        spellWordLetterByLetter(chunk);
       });
       row.appendChild(btn);
     });
@@ -995,7 +1094,7 @@ function renderAll() {
       sfxPop();
       if (!allRevealed) {
         state.curtainRevealed = wordObj.c.map(() => true);
-        pipSpeak(wordObj.w, 0.88, 1.74);
+        spellWordLetterByLetter(wordObj.w);
         renderAll();
       } else {
         setupWordStage(2, true);
@@ -1033,7 +1132,6 @@ function renderAll() {
     });
     stageBody.appendChild(river);
 
-    // Floating Round Letter Pebbles
     const kb = document.createElement('div');
     kb.className = 'pebble-keyboard';
     state.keyPool.forEach((keyObj) => {
@@ -1060,12 +1158,16 @@ function handleKeyTap(keyObj, btnEl) {
     state.builtLetters[nextIdx] = keyObj.ch;
     renderAll();
 
-    if (state.builtLetters.indexOf('') === -1) {
+    // Speak the tapped letter squeakily as she builds!
+    if (state.builtLetters.indexOf('') !== -1) {
+      pipSpeak(keyObj.ch, 1.05, 1.96);
+    } else {
+      // Word complete! Celebrate with 8-bit fanfare + squeaky cheer + whole word
       sfxSuccess();
-      animatePip('bounce', 1100);
+      animatePip('bounce', 1200);
       const cheer = PIP_CHEERS[Math.floor(Math.random() * PIP_CHEERS.length)];
       document.getElementById('pip-text').textContent = `${cheer} "${formatText(wordObj.w)}"!`;
-      pipSpeak(`${cheer} ${wordObj.w}!`, 0.95, 1.78);
+      pipSpeak(`${cheer} ${wordObj.w}!`, 1.02, 1.94, true);
 
       setTimeout(() => {
         if (state.step === 2) {
@@ -1082,7 +1184,7 @@ function handleKeyTap(keyObj, btnEl) {
             showPodComplete();
           }
         }
-      }, 1300);
+      }, 1450);
     }
   } else {
     sfxSoftBump();
@@ -1090,7 +1192,7 @@ function handleKeyTap(keyObj, btnEl) {
     void btnEl.offsetWidth;
     btnEl.classList.add('wobble');
     document.getElementById('pip-text').textContent = `Oopsie! Find "${formatText(expectedChar)}" next!`;
-    pipSpeak(expectedChar, 0.85, 1.82);
+    pipSpeak(expectedChar, 0.92, 1.98);
 
     const hintKey = document.querySelectorAll('.letter-pebble');
     state.keyPool.forEach((k, i) => {
@@ -1104,10 +1206,10 @@ function handleKeyTap(keyObj, btnEl) {
 
 function showPodComplete() {
   sfxSuccess();
-  animatePip('bounce', 1600);
+  animatePip('bounce', 1700);
   document.getElementById('pip-text').textContent = "Bello! You finished all 6 words!";
   document.getElementById('pip-clue-line').textContent = `${state.mastered.length} / 600 words in your Victory Jar`;
-  pipSpeak("Bello! You finished all six words! Superstar!", 0.96, 1.76);
+  pipSpeak("Bello! Papaya! You finished all six words! Superstar!", 1.04, 1.92, true);
 
   const stageBody = document.getElementById('stage-body');
   stageBody.innerHTML = `
@@ -1152,8 +1254,12 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAll();
   });
 
+  document.getElementById('btn-spell-letters').addEventListener('click', () => {
+    spellWordLetterByLetter(currentWord().w);
+  });
+
   document.getElementById('btn-speak-normal').addEventListener('click', () => {
-    pipSpeak(currentWord().w, 0.92, 1.74);
+    pipSpeak(currentWord().w, 0.96, 1.9, true);
   });
 
   document.getElementById('btn-speak-snail').addEventListener('click', () => {
@@ -1163,14 +1269,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-speak-clue').addEventListener('click', () => {
     const w = currentWord();
     document.getElementById('pip-text').textContent = w.h;
-    pipSpeak(w.h, 0.95, 1.72);
+    pipSpeak(w.h, 1.0, 1.88, true);
   });
 
   document.getElementById('pip-avatar').addEventListener('click', () => {
-    sfxPop();
-    animatePip('bounce', 800);
+    animatePip('bounce', 850);
+    playMinionSqueakChirp(4);
     const cheer = PIP_CHEERS[Math.floor(Math.random() * PIP_CHEERS.length)];
-    pipSpeak(cheer, 1.05, 1.85);
+    pipSpeak(cheer, 1.12, 1.98, false);
   });
 
   document.getElementById('open-jar-btn').addEventListener('click', () => {
@@ -1186,7 +1292,7 @@ document.addEventListener('DOMContentLoaded', () => {
         chip.type = 'button';
         chip.className = 'jar-chip';
         chip.textContent = formatText(w);
-        chip.addEventListener('click', () => pipSpeak(w, 0.92, 1.75));
+        chip.addEventListener('click', () => spellWordLetterByLetter(w));
         list.appendChild(chip);
       });
     }
